@@ -1,0 +1,464 @@
+:root {
+    --navy-dark: #0f2547;
+    --navy-light: #1a3a6c;
+    --gold: #fcc419;
+    --gold-hover: #e6b012;
+    --white: #ffffff;
+    --bg-light: #f4f7fa;
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --border-color: #e2e8f0;
+    --danger: #e53e3e;
+    --success: #38a169;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   Header & Navigasi Modern
+   ========================================================================== */
+.main-header {
+    background-color: var(--navy-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-brand h2 {
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.header-brand h2 span {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.menu {
+    display: flex;
+    height: 100%;
+    align-items: center;
+}
+
+.menu a {
+    color: #cbd5e0;
+    text-decoration: none;
+    padding: 0 20px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.menu a:hover {
+    color: var(--white);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.menu a.btn-logout {
+    color: #feb2b2;
+}
+
+.menu a.btn-logout:hover {
+    background-color: rgba(229, 62, 62, 0.2);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   Main Content Layout
+   ========================================================================== */
+.content-wrapper {
+    flex: 1;
+    padding: 40px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.content-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 10px 15px rgba(0, 0, 0, 0.03);
+    min-height: 60vh;
+}
+
+/* Welcome Section internal */
+.welcome-section h1 {
+    font-size: 2rem;
+    color: var(--navy-dark);
+    margin-bottom: 10px;
+}
+
+.welcome-section .user-highlight {
+    color: var(--navy-light);
+    border-bottom: 3px solid var(--gold);
+}
+
+.welcome-section p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #f8fafc;
+    border-left: 5px solid var(--navy-light);
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-card h3 {
+    color: var(--navy-dark);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.stat-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Elemen Komponen Global (Tabel Mutlak Rata Tengah)
+   ========================================================================== */
+table.table-data {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+table.table-data th {
+    background-color: var(--navy-light);
+    color: var(--white);
+    padding: 14px 16px;
+    font-weight: 600;
+    text-align: center;            /* Judul kolom tabel rata tengah */
+}
+
+table.table-data td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    color: #4a5568;
+    text-align: center;            /* Seluruh baris data tabel rata tengah */
+    vertical-align: middle;
+}
+
+table.table-data tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+table.table-data tr:hover {
+    background-color: #edf2f7;
+}
+
+/* Container pembungkus tabel */
+.table-responsive {
+    max-height: 280px;       /* Dikunci pas untuk menampung maksimal 5 data + 1 header */
+    overflow-y: auto;        /* Otomatis muncul scrollbar vertikal jika data > 5 */
+    overflow-x: auto;        /* Mengamankan tabel agar tidak tumpah ke samping di layar HP */
+    margin-top: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Membuat posisi header (th) tetap membeku di atas saat di-scroll */
+table.table-data th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--navy-light); /* Wajib ada background agar data di bawahnya tidak menembus transparan */
+}
+
+/* Input & Form Elements dengan Sistem Tegak Lurus (Column Layout) */
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;        /* Memaksa susunan label dan input ke bawah */
+    align-items: flex-start;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;            /* Jarak teks label ke kotak input */
+    color: var(--text-dark);
+}
+
+input[type="text"], input[type="password"], input[type="number"], 
+input[type="email"], select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fff;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+    margin: 4px 0 0 0;             /* Reset margin luar agar diatur penuh oleh form-group */
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(26, 58, 108, 0.1);
+}
+
+/* Khusus Komponen Pilihan Radio Button Susun ke Bawah */
+.radio-group {
+    display: flex;
+    flex-direction: column;        /* Membuat opsi gender berbaris ke bawah */
+    gap: 12px;                     /* Jarak antar baris pilihan */
+    margin-top: 6px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;           /* Menjajarkan bulatan dan teks tengah vertikal */
+    gap: 8px;                      /* Jarak bulatan radio ke tulisan labelnya */
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+
+input[type="radio"] {
+    width: auto !important;        /* Mencegah input radio melebar 100% */
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Tombol Aksi */
+.button-primary, .button-warning, .button-danger {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.button-primary { background-color: var(--navy-light); color: var(--white); }
+.button-primary:hover { background-color: var(--navy-dark); }
+
+.button-warning { background-color: var(--gold); color: var(--navy-dark); }
+.button-warning:hover { background-color: var(--gold-hover); }
+
+.button-danger { background-color: var(--danger); color: var(--white); }
+.button-danger:hover { background-color: #c53030; }
+
+.button-submit {
+    padding: 12px 24px;
+    background-color: var(--gold);
+    color: var(--navy-dark);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.button-submit:hover {
+    background-color: var(--gold-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Fitur CRUD & Alert Notifikasi (Minimalis, Dekat & Center)
+   ========================================================================== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 1.5rem;
+    color: var(--navy-dark);
+    margin: 0;
+}
+
+.alert {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: flex;                 
+    align-items: center;
+    gap: 15px;                     
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    width: max-content;
+    max-width: 100%;               
+    margin: 0 auto 25px auto;      
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.alert span:first-child {
+    font-weight: 500;
+}
+
+.closebtn {
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    display: inline-block;
+}
+
+.alert-success .closebtn { color: #155724; }
+.alert-success .closebtn:hover { color: #0b3d17; }
+
+.alert-danger .closebtn { color: #721c24; }
+.alert-danger .closebtn:hover { color: #491014; }
+
+/* ==========================================================================
+   Panel Kelas / Nilai Guru (Modern Cards Layout)
+   ========================================================================== */
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.class-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 160px;                 /* Tinggi disesuaikan agar ruang lebih lega */
+}
+
+.class-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--navy-light);
+    box-shadow: 0 6px 12px rgba(15, 37, 71, 0.08);
+}
+
+.class-card .class-icon {
+    font-size: 1.8rem;
+    color: var(--navy-light);
+    margin-bottom: 10px;
+}
+
+.class-card .class-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    margin-bottom: 12px;
+}
+
+.class-card .btn-view-grade {
+    display: inline-block;
+    padding: 8px 12px;
+    background-color: #f0f4f8;
+    color: var(--navy-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+    margin-bottom: 8px;            /* Memberikan jeda aman dari sisi terbawah card */
+}
+
+.class-card:hover .btn-view-grade {
+    background-color: var(--navy-light);
+    color: var(--white);
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--navy-dark);
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .main-header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+    .menu {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .menu a {
+        padding: 8px 12px;
+        height: auto;
+        border-bottom: none;
+    }
+    .content-wrapper { padding: 20px; }
+}
